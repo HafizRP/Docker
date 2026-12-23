@@ -18,6 +18,11 @@ services:
       timeout: 60s
       retries: 5
       start_period: 60s
+    deploy:
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: 256M
 
 volumes:
   rabbitmq_data:

@@ -35,6 +35,11 @@ services:
       --loose-group_replication_group_seeds="mysql1:33061,mysql2:33061,mysql3:33061"
       --loose-group_replication_bootstrap_group=OFF
       --plugin-load=group_replication.so
+    deploy:
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: 512M
 
   mysql2:
     image: mysql:8.0
@@ -68,6 +73,11 @@ services:
       --loose-group_replication_group_seeds="mysql1:33061,mysql2:33061,mysql3:33061"
       --loose-group_replication_bootstrap_group=OFF
       --plugin-load=group_replication.so
+    deploy:
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: 512M
 
   mysql3:
     image: mysql:8.0
@@ -101,6 +111,11 @@ services:
       --loose-group_replication_group_seeds="mysql1:33061,mysql2:33061,mysql3:33061"
       --loose-group_replication_bootstrap_group=OFF
       --plugin-load=group_replication.so
+    deploy:
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: 512M
 
 networks:
   mysqlnet:

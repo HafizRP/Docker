@@ -1,0 +1,35 @@
+services:
+  dvwa:
+    image: vulnerables/web-dvwa
+    container_name: dvwa
+    restart: unless-stopped
+    ports:
+      - "8787:80"
+    environment:
+      DVWA_RECAPTCHA_SITE_KEY: "6LfZZ0suAAAAAOiysKnOt_YCgCmpoBgtGx38qYt-"
+      DVWA_RECAPTCHA_SECRET_KEY: "6LfZZ0suAAAAADLy5uuhEiBRJAfsYmZwMsk5RHa_"
+    volumes:
+      - ./entrypoint.sh:/main.sh:ro
+      - ./php-custom.ini:/etc/php/7.0/apache2/conf.d/99-dvwa.ini:ro
+      - ./mariadb-expose.cnf:/etc/mysql/mariadb.conf.d/99-dvwa-expose.cnf:ro
+      - ./config.inc.php:/var/www/html/config/config.inc.php
+    deploy:
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: 256M
+
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    container_name: dvwa-phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8788:80"
+    environment:
+      PMA_HOST: dvwa
+      PMA_PORT: 3306
+      PMA_USER: app
+      PMA_PASSWORD: vulnerables
+      UPLOAD_LIMIT: 64M
+    depends_on:
+      - dvwa

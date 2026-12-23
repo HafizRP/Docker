@@ -1,0 +1,81 @@
+version: "3.8"
+
+services:
+  new-api:
+    image: ${IMAGE_NAME:-calciumion/new-api:latest}
+    container_name: new-api
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - ./data:/data
+    environment:
+      # Database connection (PostgreSQL)
+      SQL_DSN: "postgresql://${POSTGRES_USER:-newapi}:${POSTGRES_PASSWORD:-newapipassword}@new-api-db:5432/${POSTGRES_DB:-newapi}"
+      # Redis connection for caching tokens and rate limits
+      REDIS_CONN_STRING: "redis://:${REDIS_PASSWORD:-redispassword}@new-api-redis:6379/0"
+      # Session security
+      SESSION_SECRET: "${SESSION_SECRET:-change_this_secret_key_random_32_chars}"
+      # Timezone
+      TZ: "${TZ:-Asia/Jakarta}"
+      # Server port inside container
+      PORT: "3000"
+    depends_on:
+      new-api-db:
+        condition: service_healthy
+      new-api-redis:
+        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: 128M
+
+  new-api-db:
+    image: postgres:16-alpine
+    container_name: new-api-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-newapi}
+      POSTGRES_USER: ${POSTGRES_USER:-newapi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-newapipassword}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5435}:5432"
+    volumes:
+      - new_api_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-newapi} -d ${POSTGRES_DB:-newapi}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: 256M
+
+  new-api-redis:
+    image: redis:7-alpine
+    container_name: new-api-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-redispassword}
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6380}:6379"
+    volumes:
+      - new_api_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-redispassword}", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          cpus: '0.15'
+          memory: 64M
+
+volumes:
+  new_api_db_data:
+  new_api_redis_data:

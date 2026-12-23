@@ -19,6 +19,11 @@ services:
     depends_on:
       - mariadb-node2
       - mariadb-node3
+    deploy:
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: 384M
 
   mariadb-node2:
     image: bitnami/mariadb-galera:latest
@@ -34,6 +39,11 @@ services:
       - galera_net
     depends_on:
       - mariadb-node1
+    deploy:
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: 384M
 
   mariadb-node3:
     image: bitnami/mariadb-galera:latest
@@ -49,6 +59,11 @@ services:
       - galera_net
     depends_on:
       - mariadb-node1
+    deploy:
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: 384M
 
 
 networks:

@@ -1,0 +1,25 @@
+version: "3.8"
+
+# Lightweight single-container version using embedded SQLite (no Postgres/Redis needed)
+# Run with: docker compose -f docker-compose.sqlite.yml up -d
+
+services:
+  new-api:
+    image: ${IMAGE_NAME:-calciumion/new-api:latest}
+    container_name: new-api-sqlite
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - ./data:/data
+    environment:
+      TZ: "${TZ:-Asia/Jakarta}"
+      SESSION_SECRET: "${SESSION_SECRET:-change_this_secret_key_random_32_chars}"
+      PORT: "3000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: 128M

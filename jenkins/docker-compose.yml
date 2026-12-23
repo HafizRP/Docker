@@ -18,6 +18,11 @@ services:
       apt-get install -y make docker.io && 
       exec /usr/bin/tini -- /usr/local/bin/jenkins.sh
       "
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
 
 volumes:
   jenkins_data:

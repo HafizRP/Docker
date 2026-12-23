@@ -12,6 +12,12 @@ postgres_data/
 # 9router data
 9router/data/
 
+# new-api data
+new-api/data/
+
+# omniroute data
+omniroute/data/
+
 # OS generated files
 .DS_Store
 .DS_Store?
@@ -24,3 +30,9 @@ Thumbs.db
 # Environment variables
 .env
 **/.env
+
+# DVWA course materials symlink
+dvwa-lab/materi
+
+# DVWA docs
+dvwa-lab/docs

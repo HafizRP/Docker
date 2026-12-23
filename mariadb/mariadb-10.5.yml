@@ -1,9 +1,8 @@
-version: "3.8"
-
 services:
   mariadb10.5:
     image: mariadb:10.5
     container_name: mariadb10.5
+    restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: 123456
       MYSQL_DATABASE: mmbdev
@@ -13,8 +12,16 @@ services:
       - "4042:3306" # Map host port 4042 to container port 3306
     volumes:
       - mariadb_data:/var/lib/mysql
+      - ./99-local-tuning.cnf:/etc/mysql/conf.d/99-local-tuning.cnf:ro
     networks:
       - mariadb_network
+    deploy:
+      resources:
+        limits:
+          cpus: '1.5'
+          memory: 1G
+    mem_limit: 1g
+    memswap_limit: 1536m
 
 volumes:
   mariadb_data:

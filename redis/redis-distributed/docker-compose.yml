@@ -10,6 +10,11 @@ services:
     networks:
       - redis-cluster
     command: redis-server /usr/local/etc/redis/redis.conf --cluster-announce-ip redis-node-1
+    deploy:
+      resources:
+        limits:
+          cpus: '0.1'
+          memory: 64M
 
   redis-node-2:
     build: .
@@ -20,6 +25,11 @@ services:
     networks:
       - redis-cluster
     command: redis-server /usr/local/etc/redis/redis.conf --cluster-announce-ip redis-node-2
+    deploy:
+      resources:
+        limits:
+          cpus: '0.1'
+          memory: 64M
 
   redis-node-3:
     build: .
@@ -30,6 +40,11 @@ services:
     networks:
       - redis-cluster
     command: redis-server /usr/local/etc/redis/redis.conf --cluster-announce-ip redis-node-3
+    deploy:
+      resources:
+        limits:
+          cpus: '0.1'
+          memory: 64M
 
   redis-node-4:
     build: .
@@ -40,6 +55,11 @@ services:
     networks:
       - redis-cluster
     command: redis-server /usr/local/etc/redis/redis.conf --cluster-announce-ip redis-node-4
+    deploy:
+      resources:
+        limits:
+          cpus: '0.1'
+          memory: 64M
 
   redis-node-5:
     build: .
@@ -50,6 +70,11 @@ services:
     networks:
       - redis-cluster
     command: redis-server /usr/local/etc/redis/redis.conf --cluster-announce-ip redis-node-5
+    deploy:
+      resources:
+        limits:
+          cpus: '0.1'
+          memory: 64M
 
   redis-node-6:
     build: .
@@ -60,6 +85,11 @@ services:
     networks:
       - redis-cluster
     command: redis-server /usr/local/etc/redis/redis.conf --cluster-announce-ip redis-node-6
+    deploy:
+      resources:
+        limits:
+          cpus: '0.1'
+          memory: 64M
 
 networks:
   redis-cluster:

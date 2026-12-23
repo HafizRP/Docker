@@ -1,0 +1,26 @@
+services:
+  postgres18:
+    image: postgres:18-alpine
+    container_name: postgres18
+    restart: always
+    shm_size: 128mb
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: warehouse
+      POSTGRES_USER: warehouse
+      POSTGRES_DB: warehouse
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+    mem_limit: 256m
+    memswap_limit: 384m
+
+volumes:
+  postgres_data:
+    external: true
+    name: 697c94334811ef5b1795998a00022a6d0ba244f8f9bf7addafeec69eb54b1b20

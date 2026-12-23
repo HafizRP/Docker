@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+  mariadb11.8:
+    image: mariadb:11.8
+    container_name: mariadb11.8
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_DATABASE: maenmeta2dev
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: 123456
+    ports:
+      - "4044:3306"
+    volumes:
+      - mariadb_11_8_data:/var/lib/mysql
+    networks:
+      - mariadb_network
+    deploy:
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: 256M
+
+volumes:
+  mariadb_11_8_data:
+
+networks:
+  mariadb_network:
+    name: mariadb_mariadb_network
+    external: true

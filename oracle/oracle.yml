@@ -13,6 +13,11 @@ services:
       - ORACLE_CHARACTERSET=AL32UTF8
     volumes:  
       - oracledb-data:/opt/oracle/oradaat
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1536M
 volumes:
   oracledb-data:
     driver: local
